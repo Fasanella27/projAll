@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View, TextInput, Button, Switch } from 'react-native';
+import { StyleSheet, Text, View, TextInput, Button, Switch, Alert } from 'react-native';
 import { Slider } from 'react-native-elements';
 import { Picker } from '@react-native-picker/picker';
 
@@ -7,7 +7,21 @@ export default function SliderComponent() {
   const [nome, setNome] = useState("");
   const [idade, setIdade] = useState("");
   const [result, setResult] = useState("");
-  const mostrarResult = () => {setResult('Cadastro realizado com sucesso')};
+  const mostrarResult = () => {
+    if (nome.trim() === "" || idade.trim() === "" || sexo.trim() === "") {
+      console.log("⚠️ Campos vazios detectados!");
+      Alert.alert(
+        "Atenção ⚠️",
+        "Por favor, preencha todos os campos antes de continuar."
+      );
+      setResult("");
+    } else {
+      setResult("Cadastro realizado com sucesso!");
+    };
+    if (nome.trim() === '' || idade.trim() === '' || sexo.trim() === '') {
+      setResult("⚠️ Preencha todos os campos antes de continuar!");
+    }
+};
   const [valor, setValor] = useState(0);
   const [valor1, setValor1] = useState(false);
   const [sexo, setSexo] = useState("");
@@ -35,6 +49,9 @@ export default function SliderComponent() {
       <View style={styles.botaoContainer}>
         <Button title="Cadastrar" onPress={mostrarResult} color="#7B42F6" />
       </View>
+      {result !== "" &&(
+        <Text style={styles.result}>{result}</Text>
+      )}
       <Text style={styles.pickerSexo}>Sexo</Text>
       <Picker
       selectedValue={sexo}
@@ -50,12 +67,12 @@ export default function SliderComponent() {
         value = {valor}
         onValueChange={setValor}
         step={1}
-        thumbStyle={{height:15, width:15,  backgroundColor:"gray"}}
+        thumbStyle={{height:15, width:15,  backgroundColor:"#7a00b1"}}
         trackStyle={{height:10, borderRadius: 15}}
         minimumValue={0}
         maximumValue={100}
-        minimumTrackTintColor='orange'
-        maximumTrackTintColor='#7B42F6'
+        minimumTrackTintColor='# 4B0082'
+        maximumTrackTintColor='#2e1460'
       />
       <Text style = {styles.slider}>Você é estudante ?</Text>
       <Switch
@@ -112,6 +129,13 @@ const styles = StyleSheet.create({
   result: {
     marginTop: 20,
     fontSize: 16,
+    color: "green",
+    fontWeight: "bold",
+    backgroundColor: "#e8ffe8",
+    paddingVertical: 8,
+    paddingHorizontal: 15,
+    borderRadius: 10,
+    textAlign: "center"
   },
   limite: {
     marginTop: 25,
